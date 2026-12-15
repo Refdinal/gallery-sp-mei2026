@@ -95,14 +95,10 @@ function Lightbox({ photos, currentIndex, isOpen, onClose, onPrev, onNext }) {
     touchX.current = null; touchY.current = null
   }, [onPrev, onNext])
 
-  const handleDL = useCallback(async () => {
-    try {
-      const res = await fetch(downloadUrl(photos[currentIndex].id))
-      const blob = await res.blob()
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a'); a.href = url; a.download = `foto_${currentIndex + 1}.jpg`
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url)
-    } catch { window.open(fullUrl(photos[currentIndex].id), '_blank') }
+  const handleDL = useCallback(() => {
+    const a = document.createElement('a')
+    a.href = downloadUrl(photos[currentIndex].id)
+    a.click()
   }, [currentIndex, photos])
 
   if (!isOpen || currentIndex < 0 || currentIndex >= photos.length) return null

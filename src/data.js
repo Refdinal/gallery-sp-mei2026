@@ -89,7 +89,7 @@ export function fullUrl(publicId) {
 }
 
 export function downloadUrl(publicId) {
-  return cloudUrl(publicId, 'fl_attachment,q_auto')
+  return cloudUrl(publicId, 'fl_attachment')
 }
 
 export function placeholderUrl(publicId) {
